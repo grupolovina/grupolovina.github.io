@@ -1,11 +1,18 @@
-# Grupo Lovina — código com mídias locais
+# Como abrir o site no VS Code (Windows)
 
-As 41 mídias originais estão em `public/media`: fotos WebP, logos SVG, vídeo MP4 e música MP3. Os arquivos já estão otimizados (cerca de 4,34 MB no total), sem nova perda de qualidade. Os arquivos `.asset.json` deste ZIP apontam para `/media/`, não para a nuvem. As fotos de pratos continuam exibindo “Em breve”, conforme solicitado; as ilustrações antigas estão incluídas apenas como arquivos de origem e não são exibidas.
+Esta cópia já contém as imagens, os logotipos, o vídeo e a música dentro da pasta `public/media`. As mídias não dependem mais dos servidores da Lovable.
 
-## Abrir no Windows / VS Code
-1. Extraia o ZIP inteiro e abra a pasta `grupolovina-site` no VS Code.
-2. Instale Node.js LTS atualizado, se necessário.
-3. No terminal PowerShell, rode:
+## 1. Instale o Node.js
+
+Se ainda não tiver, instale a versão LTS em https://nodejs.org/ e reinicie o VS Code.
+
+## 2. Abra a pasta no VS Code
+
+Extraia o ZIP em uma pasta nova e abra essa pasta no VS Code. Não abra os arquivos com Live Server: ele não executa este projeto.
+
+## 3. Rode os comandos no terminal
+
+Abra o terminal do VS Code (`Ctrl + '`) e execute, um comando por vez:
 
 ```powershell
 Copy-Item .env.example .env
@@ -13,12 +20,17 @@ npm install --legacy-peer-deps
 npm run dev
 ```
 
-4. Abra o endereço Local mostrado pelo terminal (normalmente http://localhost:8080).
-5. Para encerrar, pressione Ctrl+C. Não use Live Server.
+Depois, abra no navegador o endereço mostrado no terminal, normalmente:
 
-Não é necessário configurar LOVABLE_PREVIEW_HOST. Se houver outra execução do site, encerre-a antes.
+```text
+http://localhost:8080/
+```
 
-## O que ainda precisa de internet
-A instalação inicial baixa dependências. As mídias locais não precisam da Lovable para carregar. Isso não transforma todos os serviços em serviços offline: Google Drive, mapas, WhatsApp, redes sociais e fontes externas continuam online. O painel administrativo, dados e uploads continuam dependendo dos serviços existentes e de configuração autorizada; não há senha privada nem cópia do banco de dados neste ZIP.
+Para parar o site, volte ao terminal e pressione `Ctrl + C`.
 
-Esta é uma cópia independente para uso local; o site publicado continua usando as mídias na nuvem.
+## Observações
+
+- Se a porta 8080 estiver ocupada, use o endereço alternativo que o terminal mostrar.
+- Google Drive, mapas, WhatsApp, fontes e outros serviços externos continuam precisando de internet.
+- O painel `/admin` depende de configurações online e não é necessário para visualizar o site.
+- Se as imagens não aparecerem, confirme que você abriu o endereço `http://localhost...` mostrado pelo `npm run dev`, e não um arquivo HTML pelo Live Server.

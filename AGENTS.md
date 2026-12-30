@@ -36,7 +36,7 @@ use the editor.
 - Updated restaurant menus are browser-safe static data selected per restaurant in `MenuConfig`; prefer them over the legacy shared-sheet fallback to preserve each supplied menu without affecting other restaurants.
 - Wine Drive links are optional and configured per restaurant; only render the original-letter button when a link exists, to avoid sending guests to another restaurant's letter.
 - Each brand site (restaurants, Rancho da Ema) is a route rendered by `RestaurantPage` from data in `src/data/sites.ts` — one data source keeps all link pages consistent.
-- This standalone export uses optimized physical media in public/media; asset JSON imports point to local /media URLs so no Lovable media proxy is needed.
+- Images are WebP via lovable-assets pointers; never commit heavy PNG/JPG — the old site suffered from weight.
 - Rancho da Ema uses the `.theme-rancho` token override class; custom utilities must read `var(--token)` directly, not `var(--color-token)`, so scoped overrides apply.
 - Menus live in a Google Sheet (connector, `src/lib/sheets.server.ts`, one tab per key); `/admin` saves write that sheet; static files in `src/data/menu` are fallback and supply section extras (bases, notes) by title — lets the owner edit in Sheets without the app.
 - Admin uses one shared password (`ADMIN_PASSWORD` secret) checked in every server function; dish photos go to a private bucket served via `/api/public/img/$name` because public buckets are blocked.

@@ -11,6 +11,7 @@ import { ThemeToggle } from "@/components/site/ThemeToggle";
 import { Logo } from "@/components/site/Logo";
 import { Flag } from "@/components/site/Flag";
 import { Button } from "@/components/ui/button";
+import octopusAsset from "@/assets/polvo-cardapio.webp.asset.json";
 
 const AVISO = "NÃO ACEITAMOS TICKET REFEIÇÃO. NÃO ACEITAMOS CHEQUES. NÃO NOS RESPONSABILIZAMOS POR PERTENCES DEIXADOS NO BAR. SE BEBER, NÃO DIRIJA. SE DIRIGIR, NÃO BEBA. NÃO VENDEMOS BEBIDA ALCOÓLICA PARA MENORES DE 18 ANOS. SOMOS UMA EMPRESA QUE PREZA PELO MEIO AMBIENTE. SENDO ASSIM, RESPEITANDO O PERÍODO DE DEFESO DE ITENS COMO, POR EXEMPLO, O CARANGUEJO, PODEREMOS TER A AUSÊNCIA DE CERTOS PRODUTOS EM DETERMINADOS MOMENTOS DO ANO.";
 const PAGAMENTO = ["NÃO ACEITAMOS TICKET REFEIÇÃO", "ACEITAMOS CARTÕES DE CRÉDITO, DÉBITO E PIX", "NÃO ACEITAMOS CHEQUES", "10% OPCIONAL"];
@@ -56,7 +57,9 @@ function MenuPage() {
   const sections = tab === "food" ? foods : (drinks ?? []);
 
   return (
-    <div className="min-h-screen bg-background text-foreground" translate="no" lang={lang}>
+    <div className="relative isolate min-h-screen bg-background text-foreground" translate="no" lang={lang}>
+      <div aria-hidden="true" data-testid="menu-watermark" className="menu-watermark"
+        style={{ maskImage: `url("${octopusAsset.url}")` }} />
       <header className="sticky top-0 z-20 border-b border-border bg-background/90 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-2xl items-center justify-between gap-3 px-5">
           <Link to={`/${slug}` as "/"} aria-label={t("Voltar")} className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border"><ArrowLeft className="h-4 w-4" /></Link>
@@ -90,7 +93,7 @@ function MenuPage() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-2xl px-5 pb-16 animate-fade-up">
+      <main className="relative z-10 mx-auto max-w-2xl px-5 pb-16 animate-fade-up">
         <div className="flex flex-col items-center pt-8 text-center">
           {site.logoSvg && <Logo src={site.logoSvg} label={site.name} className="h-24 w-24 text-foreground" />}
           <p className="eyebrow mt-2">{t("Cardápio")}</p>

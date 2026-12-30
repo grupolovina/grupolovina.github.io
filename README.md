@@ -1,6 +1,4 @@
-# Versão com mídias locais
-
-Para abrir esta cópia no seu computador, siga **LEIA-ME-LOCAL.md**. As mídias estão incluídas em `public/media`.
+> **Cópia local:** para abrir no VS Code no Windows, siga o arquivo `LEIA-ME-LOCAL.md`. Não use Live Server.
 
 # Welcome to your Lovable project
 

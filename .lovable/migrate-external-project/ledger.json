@@ -1,0 +1,8 @@
+[
+{"capability":"code, pages, styles","source":"zip","outcome":"migrate","status":"verified","next_action":""},
+{"capability":"images/video/music","source":"original project assets","outcome":"re-uploaded","status":"verified","next_action":""},
+{"capability":"menu_docs table","source":"drizzle migration","outcome":"migrate","status":"verified","next_action":"table was empty-by-design; menus come from Google Sheets"},
+{"capability":"dishes storage bucket","source":"Cloud storage","outcome":"recreated empty","status":"pending","next_action":"previously uploaded dish photos not in zip"},
+{"capability":"Google Sheets menus","source":"connector","outcome":"preserve","status":"pending","next_action":"connect Google Sheets with access to sheet"},
+{"capability":"ADMIN_PASSWORD","source":"secret","outcome":"preserve","status":"pending","next_action":"user sets new admin password"}
+]

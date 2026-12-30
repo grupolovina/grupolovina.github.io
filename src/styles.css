@@ -75,6 +75,21 @@
 .drink-base-4 { background-color: var(--drink-base-4); }
 .drink-base-5 { background-color: var(--drink-base-5); }
 
+/* Decorative artwork only mounted by the food and drinks menu page. */
+.menu-watermark {
+  position: fixed;
+  inset: clamp(10rem, 20vh, 15rem) 0 0;
+  background-color: var(--foreground);
+  mask-size: auto max(120vw, 110vh);
+  mask-position: center top;
+  mask-repeat: no-repeat;
+  opacity: 0.075;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.dark .menu-watermark { opacity: 0.06; }
+
 .dark {
   --background: oklch(0.2 0.04 228);
   --foreground: oklch(0.935 0.019 89);

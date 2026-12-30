@@ -37,19 +37,25 @@ export const Route = createFileRoute("/vinhos/$slug")({
 
 function WinePage() {
   const { slug, wines } = Route.useLoaderData();
-   const site = sites[slug];
-   const menu = menus[slug];
-   if (!site || !menu) return null;
+  const site = sites[slug];
+  const menu = menus[slug];
+  if (!site || !menu) return null;
   return (
     <div className="min-h-screen bg-background text-foreground" translate="no">
       <header className="sticky top-0 z-20 border-b border-border bg-background/90 backdrop-blur">
-        <div className="mx-auto flex h-14 max-w-2xl items-center justify-between px-5">
+        <div className="mx-auto flex h-14 max-w-2xl items-center justify-between gap-3 px-5">
           <Link to={`/${slug}` as "/"} aria-label="Voltar" className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border"><ArrowLeft className="h-4 w-4" /></Link>
-          <nav className="flex gap-2 overflow-x-auto text-xs">
-            {wines.map((s) => <a key={s.t} href={`#${sid(s.t)}`} className="shrink-0 rounded-full border border-border px-3 py-1.5 text-muted-foreground hover:text-foreground">{s.t}</a>)}
-          </nav>
           <ThemeToggle />
         </div>
+        {wines.length > 0 && (
+          <div className="mx-auto max-w-2xl px-5 pb-3">
+            <nav className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 text-xs [scrollbar-width:none]">
+              {wines.map((s) => (
+                <a key={s.t} href={`#${sid(s.t)}`} className="shrink-0 rounded-full border border-border px-3 py-1.5 text-muted-foreground transition-colors hover:text-foreground">{s.t}</a>
+              ))}
+            </nav>
+          </div>
+        )}
       </header>
       <main className="mx-auto max-w-2xl px-5 pb-16 animate-fade-up">
         <div className="pt-10 text-center">
@@ -59,7 +65,7 @@ function WinePage() {
         </div>
         {!menu.wines && <p className="mt-10 rounded-2xl border border-border p-6 text-center text-sm text-muted-foreground">A carta de vinhos desta casa está sendo preparada e chega em breve.</p>}
         {wines.map((s) => (
-          <section key={s.t} id={sid(s.t)} className="scroll-mt-20 pt-10">
+          <section key={s.t} id={sid(s.t)} className="scroll-mt-32 pt-10">
             <h2 className="text-xl font-light tracking-tight sm:text-2xl">{s.t}</h2>
             <ul className="mt-4 divide-y divide-border">
               {s.wines.map((w) => (
@@ -78,7 +84,7 @@ function WinePage() {
             </ul>
           </section>
         ))}
-         {menu.wines && menu.wineDrive && <div className="mt-12 text-center">
+        {menu.wines && menu.wineDrive && <div className="mt-12 text-center">
           <p className="text-sm text-muted-foreground">Prefere ver a carta original?</p>
           <a href={menu.wineDrive} target="_blank" rel="noreferrer" className="link-pill mx-auto mt-3 max-w-xs">
             <span>Ver no Google Drive</span><ArrowUpRight className="h-4 w-4 opacity-60" />
